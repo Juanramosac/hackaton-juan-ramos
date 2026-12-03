@@ -10,7 +10,7 @@ public class Agenda {
         this.contactos = new ArrayList<>();
     }
 
-    public boolean añadirContacto(Contacto c) {
+    public boolean anadirContacto(Contacto c) {
         if (c == null || agendaLlena() || existeContacto(c)) {
             return false;
         }

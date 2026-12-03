@@ -64,7 +64,7 @@ public class VentanaAgenda extends JFrame {
         JPanel panel = new JPanel(new GridLayout(9, 1, 0, 6));
 
         JButton btnAnadir = new JButton("Añadir contacto");
-        btnAnadir.addActionListener(e -> añadir());
+        btnAnadir.addActionListener(e -> anadir());
         panel.add(btnAnadir);
 
         JButton btnBuscar = new JButton("Buscar contacto");
@@ -104,7 +104,7 @@ public class VentanaAgenda extends JFrame {
         return contenedor;
     }
 
-    private void añadir() {
+    private void anadir() {
         if (agenda.agendaLlena()) {
             error("La agenda está llena. No se pueden añadir más contactos.");
             return;
@@ -122,7 +122,7 @@ public class VentanaAgenda extends JFrame {
             error("Ya existe un contacto llamado " + nombre() + " " + apellido() + ".");
             return;
         }
-        if (agenda.añadirContacto(nuevo)) {
+        if (agenda.anadirContacto(nuevo)) {
             mensaje("Contacto añadido. Espacios libres: " + agenda.espacioLibres());
             limpiarCampos();
             actualizarVista();
@@ -194,7 +194,7 @@ public class VentanaAgenda extends JFrame {
             return;
         }
         if (agenda.existeContacto(new Contacto(nombre(), apellido()))) {
-            mensaje(nombre() + " " + apellido() + " SÍ está en la agenda.");
+            mensaje(nombre() + " " + apellido() + " S\u00CD está en la agenda.");
         } else {
             mensaje(nombre() + " " + apellido() + " NO está en la agenda.");
         }
